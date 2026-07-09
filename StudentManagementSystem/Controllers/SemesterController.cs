@@ -4,10 +4,6 @@ using StudentManagementSystem.Services;
 
 namespace StudentManagementSystem.Controllers
 {
-    /// <summary>
-    /// Lop trung gian giua View (FrmSemester) va Service, theo mo hinh MVC.
-    /// View chi duoc goi Controller, khong duoc goi truc tiep Service/Repository.
-    /// </summary>
     internal class SemesterController
     {
         private readonly SemesterService _service;

@@ -3,11 +3,6 @@ using System.Data.SqlClient;
 
 namespace StudentManagementSystem.Database
 {
-    /// <summary>
-    /// Ham dung chung de thuc thi cau lenh SQL (SELECT / INSERT / UPDATE / DELETE)
-    /// thong qua ADO.NET (System.Data.SqlClient).
-    /// LUU Y: day la file dung chung cho toan bo team.
-    /// </summary>
     internal static class DatabaseHelper
     {
         public static DataTable ExecuteQuery(string sql, params SqlParameter[] parameters)

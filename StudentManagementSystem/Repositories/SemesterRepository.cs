@@ -7,9 +7,6 @@ using StudentManagementSystem.Models;
 
 namespace StudentManagementSystem.Repositories
 {
-    /// <summary>
-    /// Truy xuat du lieu bang Semester trong SQL Server.
-    /// </summary>
     internal class SemesterRepository
     {
         public List<Semester> GetAll()
@@ -39,11 +36,6 @@ namespace StudentManagementSystem.Repositories
             return table.Rows.Count > 0 ? MapRow(table.Rows[0]) : null;
         }
 
-        /// <summary>
-        /// Business Rule (UC-06): thoi gian dang ky cua 1 hoc ky khong duoc trung
-        /// voi thoi gian dang ky cua bat ky hoc ky nao khac.
-        /// excludeSemesterId = null khi dang tao moi; = ma hoc ky hien tai khi dang sua (bo qua chinh no).
-        /// </summary>
         public bool ExistsOverlappingRegistration(string excludeSemesterId, DateTime regOpen, DateTime regClose)
         {
             const string sql = @"SELECT COUNT(1) FROM Semester

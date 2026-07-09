@@ -2,10 +2,6 @@
 
 namespace StudentManagementSystem.Models
 {
-    /// <summary>
-    /// Model tuong ung bang Semester trong Data Model (ERD).
-    /// PK: semesterId (char(10))
-    /// </summary>
     internal class Semester
     {
         public string SemesterId { get; set; }

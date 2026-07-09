@@ -5,10 +5,6 @@ using StudentManagementSystem.Models;
 
 namespace StudentManagementSystem.Views
 {
-    /// <summary>
-    /// UC-06: Manage Semester Configuration (Manage Semester Time).
-    /// View chi giao tiep voi SemesterController (MVC) - khong goi thang Service/Repository.
-    /// </summary>
     public partial class FrmSemester : Form
     {
         private readonly SemesterController _controller;
@@ -26,9 +22,6 @@ namespace StudentManagementSystem.Views
             SetFormMode(isNew: false, isEditing: false);
         }
 
-        /// <summary>
-        /// Buoc 2 trong Main Flow: Load va hien thi danh sach hoc ky hien co.
-        /// </summary>
         private void LoadSemesters()
         {
             try
@@ -60,9 +53,6 @@ namespace StudentManagementSystem.Views
             }
         }
 
-        /// <summary>
-        /// Buoc 3 trong Main Flow: chon 1 dong tren dtgSemesters de xem/sua.
-        /// </summary>
         private void dtgSemesters_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
@@ -89,9 +79,6 @@ namespace StudentManagementSystem.Views
             SetFormMode(isNew: false, isEditing: true);
         }
 
-        /// <summary>
-        /// Chuan bi form de nhap 1 hoc ky moi.
-        /// </summary>
         private void btnAddNew_Click(object sender, EventArgs e)
         {
             ClearForm();
@@ -99,9 +86,6 @@ namespace StudentManagementSystem.Views
             txtSemesterId.Focus();
         }
 
-        /// <summary>
-        /// Buoc 5-7 trong Main Flow + Alternative Flow A1: validate va luu hoc ky.
-        /// </summary>
         private void btnSave_Click(object sender, EventArgs e)
         {
             Semester semester = new Semester
@@ -119,7 +103,6 @@ namespace StudentManagementSystem.Views
             bool success = _controller.SaveSemester(semester, isNew, out string errorMessage);
             if (!success)
             {
-                // Alternative Flow A1: du lieu khong hop le -> hien thi loi, quay lai buoc nhap
                 MessageBox.Show(errorMessage, "Không thể lưu học kỳ",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -185,10 +168,6 @@ namespace StudentManagementSystem.Views
             _editingSemesterId = null;
         }
 
-        /// <summary>
-        /// isNew = true: dang them moi (cho phep sua Ma hoc ky).
-        /// isEditing = true: form nhap dang duoc mo (them moi hoac sua).
-        /// </summary>
         private void SetFormMode(bool isNew, bool isEditing)
         {
             txtSemesterId.ReadOnly = !isNew;

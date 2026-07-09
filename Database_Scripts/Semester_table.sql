@@ -1,16 +1,3 @@
--- =====================================================================
--- Script tao bang Semester (UC-06: Manage Semester Configuration)
--- Theo dung ERD / Data Model cua du an (semesterId la PK, char(10))
--- Chay script nay trong SQL Server Management Studio (SSMS), tren
--- database StudentManagementSystemDB (doi ten cho khop voi App.config)
--- =====================================================================
-
--- Neu chua co database, tao moi (bo qua neu team da tao san):
--- CREATE DATABASE StudentManagementSystemDB;
--- GO
--- USE StudentManagementSystemDB;
--- GO
-
 IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'Semester')
 BEGIN
     CREATE TABLE Semester
@@ -32,7 +19,6 @@ BEGIN
 END
 GO
 
--- Du lieu mau de test (co the xoa neu khong can)
 IF NOT EXISTS (SELECT * FROM Semester WHERE semesterId = 'HK1_2526')
 BEGIN
     INSERT INTO Semester (semesterId, name, startDate, endDate, registrationOpenDate, registrationCloseDate)

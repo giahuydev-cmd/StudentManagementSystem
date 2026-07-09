@@ -5,10 +5,6 @@ using StudentManagementSystem.Repositories;
 
 namespace StudentManagementSystem.Services
 {
-    /// <summary>
-    /// Business logic cho UC-06: Manage Semester Configuration (Manage Semester Time).
-    /// Tuong ung Main Flow + Alternative Flow A1 trong dac ta use case.
-    /// </summary>
     internal class SemesterService
     {
         private readonly SemesterRepository _repository;
@@ -28,10 +24,6 @@ namespace StudentManagementSystem.Services
             return _repository.GetById(semesterId);
         }
 
-        /// <summary>
-        /// Validate va luu (them moi hoac cap nhat) 1 hoc ky.
-        /// Tra ve true neu thanh cong; neu that bai, errorMessage chua ly do (Alternative Flow A1).
-        /// </summary>
         public bool SaveSemester(Semester semester, bool isNew, out string errorMessage)
         {
             errorMessage = null;
@@ -52,14 +44,12 @@ namespace StudentManagementSystem.Services
                 return false;
             }
 
-            // Business Rule 1: ngay ket thuc phai sau ngay bat dau
             if (semester.EndDate.Date <= semester.StartDate.Date)
             {
                 errorMessage = "Ngay ket thuc hoc ky phai sau ngay bat dau.";
                 return false;
             }
 
-            // Business Rule 2: thoi gian dang ky phai nam trong khoang thoi gian cua hoc ky
             if (semester.RegistrationOpenDate.Date < semester.StartDate.Date ||
                 semester.RegistrationCloseDate.Date > semester.EndDate.Date ||
                 semester.RegistrationCloseDate.Date <= semester.RegistrationOpenDate.Date)
@@ -82,7 +72,6 @@ namespace StudentManagementSystem.Services
                 return false;
             }
 
-            // Business Rule 3: thoi gian dang ky khong duoc trung voi hoc ky khac
             string excludeId = isNew ? null : semester.SemesterId;
             if (_repository.ExistsOverlappingRegistration(excludeId, semester.RegistrationOpenDate, semester.RegistrationCloseDate))
             {
